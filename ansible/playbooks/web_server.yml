@@ -1,0 +1,26 @@
+---
+- name: 配置Web服务器
+  hosts: web_servers
+  gather_facts: true
+  
+  roles:
+    - common
+    - nginx
+  
+  tasks:
+    - name: 确认Nginx服务已启动
+      service:
+        name: nginx
+        state: started
+        enabled: yes
+  
+  post_tasks:
+    - name: 验证Web服务器访问
+      uri:
+        url: http://{{ inventory_hostname }}
+        status_code: 200
+      register: result
+      until: result.status == 200
+      retries: 5
+      delay: 5
+      when: ansible_facts['distribution'] == 'Amazon'

@@ -1,0 +1,12 @@
+---
+# Nginx角色 - 处理程序
+
+- name: 重启Nginx服务
+  service:
+    name: nginx
+    state: restarted
+
+- name: 重启防火墙服务
+  service:
+    name: firewalld
+    state: restarted

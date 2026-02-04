@@ -1,0 +1,52 @@
+---
+# Common角色 - 基础配置任务
+
+- name: 更新系统包
+  yum:
+    name: '*'
+    state: latest
+    update_cache: yes
+  when: ansible_facts['distribution'] == 'Amazon' or ansible_facts['distribution'] == 'CentOS'
+
+- name: 安装基础工具包
+  yum:
+    name:
+      - git
+      - vim
+      - wget
+      - curl
+      - python3-pip
+      - tmux
+      - htop
+    state: present
+  when: ansible_facts['distribution'] == 'Amazon' or ansible_facts['distribution'] == 'CentOS'
+
+- name: 安装Docker
+  yum:
+    name: docker
+    state: present
+  when: ansible_facts['distribution'] == 'Amazon' or ansible_facts['distribution'] == 'CentOS'
+
+- name: 启动Docker服务
+  service:
+    name: docker
+    state: started
+    enabled: yes
+  when: ansible_facts['distribution'] == 'Amazon' or ansible_facts['distribution'] == 'CentOS'
+
+- name: 配置系统时区
+  timezone:
+    name: Asia/Shanghai
+
+- name: 配置NTP服务
+  yum:
+    name: chrony
+    state: present
+  when: ansible_facts['distribution'] == 'Amazon' or ansible_facts['distribution'] == 'CentOS'
+
+- name: 启动NTP服务
+  service:
+    name: chronyd
+    state: started
+    enabled: yes
+  when: ansible_facts['distribution'] == 'Amazon' or ansible_facts['distribution'] == 'CentOS'

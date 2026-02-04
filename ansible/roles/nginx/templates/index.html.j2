@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Terraform + Ansible 混合编排示例</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f0f0f0;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        .info {
+            margin: 20px 0;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-left: 4px solid #007bff;
+        }
+        .server-info {
+            margin: 20px 0;
+        }
+        .server-info dt {
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        .server-info dd {
+            margin-left: 20px;
+        }
+        .footer {
+            margin-top: 30px;
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 Terraform + Ansible 混合编排示例</h1>
+        
+        <div class="info">
+            <p>这是一个使用 Terraform + Ansible 混合编排的自动化运维示例项目。</p>
+            <p>Terraform 负责创建基础设施（VPC、子网、安全组、EC2实例），Ansible 负责配置和部署应用。</p>
+        </div>
+        
+        <h2>服务器信息</h2>
+        <dl class="server-info">
+            <dt>主机名：</dt>
+            <dd>{{ ansible_facts['fqdn'] }}</dd>
+            
+            <dt>公网IP：</dt>
+            <dd>{{ ansible_facts['eth0']['ipv4']['address'] }}</dd>
+            
+            <dt>操作系统：</dt>
+            <dd>{{ ansible_facts['distribution'] }} {{ ansible_facts['distribution_version'] }}</dd>
+            
+            <dt>CPU：</dt>
+            <dd>{{ ansible_facts['processor_vcpus'] }} 核</dd>
+            
+            <dt>内存：</dt>
+            <dd>{{ ansible_facts['memtotal_mb'] }} MB</dd>
+            
+            <dt>磁盘：</dt>
+            <dd>{{ ansible_facts['devices']['xvda']['size'] }}</dd>
+            
+            <dt>部署时间：</dt>
+            <dd>{{ ansible_date_time.iso8601 }}</dd>
+        </dl>
+        
+        <div class="info">
+            <h3>技术栈</h3>
+            <ul>
+                <li>📦 Terraform 1.6+ - 基础设施即代码</li>
+                <li>⚙️ Ansible 2.15+ - 配置管理</li>
+                <li>☁️ AWS EC2 - 云服务器</li>
+                <li>🌐 Nginx - Web 服务器</li>
+            </ul>
+        </div>
+        
+        <div class="footer">
+            <p>✨ 自动化运维示例 - {{ ansible_date_time.year }}年{{ ansible_date_time.month }}月{{ ansible_date_time.day }}日</p>
+        </div>
+    </div>
+</body>
+</html>
